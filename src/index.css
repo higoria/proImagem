@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-primary: #8B6B47;
+  --color-primary-light: #B08B62;
+  --color-primary-dark: #6B4F30;
+  --color-accent: #C9A06A;
+  --color-bg: #F8F5EF;
+  --color-bg-alt: #F0EBE1;
+  --color-surface: #FFFFFF;
+  --color-text: #2D1F14;
+  --color-muted: #8B7B6A;
+  --color-border: #E2D8CC;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F5EF;
+    color: #2D1F14;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(139,107,71,0.15);
+    color: #6B4F30;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F0EBE1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139,107,71,0.35);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139,107,71,0.6);
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, #2D1F14 0%, #8B6B47 60%, #C9A06A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-brown {
+    background: linear-gradient(135deg, #8B6B47 0%, #C9A06A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 216, 204, 0.8);
+  }
+
+  .glass-warm {
+    background: rgba(255, 252, 248, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 160, 106, 0.25);
+  }
+
+  .glow-warm {
+    box-shadow: 0 0 40px rgba(201, 160, 106, 0.2), 0 0 80px rgba(201, 160, 106, 0.08);
+  }
+
+  .card-shadow {
+    box-shadow: 0 2px 24px rgba(45, 31, 20, 0.06), 0 1px 4px rgba(45, 31, 20, 0.04);
+  }
+
+  .card-shadow-hover {
+    box-shadow: 0 8px 40px rgba(45, 31, 20, 0.12), 0 2px 8px rgba(45, 31, 20, 0.06);
+  }
+}
