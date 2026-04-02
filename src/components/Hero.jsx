@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion'
 import { MessageCircle, ChevronDown } from 'lucide-react'
-import { Suspense, lazy } from 'react'
 
-const HeroScene = lazy(() => import('./HeroScene'))
 
 const WA_LINK = 'https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20agendar%20minha%20avaliação%20gratuita%20na%20Pro%20Imagem.'
 
@@ -47,23 +45,8 @@ export default function Hero() {
         />
       </div>
 
-      {/* 3D Canvas — right side */}
-      <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 opacity-95 pointer-events-none">
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
-      </div>
-
-      {/* Mobile overlay for readability */}
-      <div
-        className="absolute inset-0 md:hidden pointer-events-none"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(248,245,239,0.4), rgba(248,245,239,0.6) 60%, rgba(248,245,239,0.95))',
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-16 w-full">
+      {/* Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 md:pt-24 pb-20 w-full flex flex-col md:flex-row items-center justify-between gap-12 md:gap-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -165,6 +148,23 @@ export default function Hero() {
               </div>
             ))}
           </motion.div>
+        </motion.div>
+
+        {/* 3D Doctor Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="w-full md:w-[45%] flex justify-center mt-6 md:mt-0 pointer-events-none relative z-0"
+        >
+          <motion.img
+            src="/doctor3d.png"
+            alt="Doutor 3D"
+            className="w-[75%] sm:w-[60%] md:w-full max-w-[320px] md:max-w-lg object-contain"
+            style={{ filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.15))' }}
+            animate={{ y: [-15, 15, -15] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          />
         </motion.div>
       </div>
 
